@@ -12,3 +12,4 @@ data/raw/
 *.log
 *.log
 !app/data/*.csv
+!docs/**
