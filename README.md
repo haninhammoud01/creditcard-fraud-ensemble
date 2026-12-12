@@ -26,6 +26,26 @@ Stratified 80:20 split, 113,726 test samples. Scaler fitted on the training spli
 - The dataset is synthetic, balanced and easily separable. These scores will not carry over to real, heavily imbalanced fraud data.
 - The reference paper (Mim et al., 2024) used an imbalanced dataset, so its numbers are not comparable.
 
+## Realistic imbalance (0.173% fraud)
+
+Models trained on the balanced data, validated and tested on sets resampled to 0.173% fraud (10 seeds, mean). "Tuned" threshold = F1-optimal on a validation set.
+
+| Model | PR-AUC | Precision @0.5 | Recall @0.5 | Precision @tuned | Recall @tuned |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.728 | 0.070 | 0.963 | 0.815 | 0.812 |
+| Random Forest | 0.978 | 0.818 | 1.000 | 0.957 | 0.992 |
+| XGBoost (tuned) | 0.992 | 0.792 | 1.000 | 0.967 | 0.987 |
+| Soft Voting | 0.983 | 0.786 | 1.000 | 0.814 | 0.989 |
+
+- At the default 0.5 threshold, precision drops to ~0.8 even for the best models. Threshold tuning recovers ~0.97 precision.
+- Soft voting is worse than XGBoost alone: the weak Logistic Regression drags the average down.
+- H2O AutoML (15 min, no XGBoost on Windows, stacked-ensemble leader) matches tuned XGBoost: PR-AUC 0.987, precision @0.5 0.805. It was trained on 80% of the data versus 64% above, so the comparison is rough (`reports/metrics_h2o.csv`).
+
+## Demo
+
+    shiny run app/app.py
+
+Two tabs: single-transaction prediction (what-if slider on V14, TreeSHAP feature contributions) and an imbalance simulator (decision threshold x fraud prevalence).
 ## Usage
 
 Download the dataset from Kaggle (~150 MB, not included) and place it at `data/raw/creditcard_2023.csv`.
@@ -42,7 +62,9 @@ Outputs: `reports/metrics_v2.csv`, `reports/figures/`, `models/v2/`.
 
 - [x] Training pipeline in `src/`
 - [x] Fix scaler leakage and re-evaluate
-- [ ] Realistic evaluation on imbalanced data (PR-AUC, threshold tuning)
-- [ ] Interactive demo (Shiny / NiceGUI)
-- [ ] H2O AutoML benchmark
+- [x] Realistic evaluation on imbalanced data (PR-AUC, threshold tuning)
+- [x] Interactive demo (Shiny for Python)
+- [x] H2O AutoML benchmark
+- [ ] Deploy demo (Hugging Face Spaces)
 - [ ] Rust / WASM inference
+
