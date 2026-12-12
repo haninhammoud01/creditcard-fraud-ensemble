@@ -1,0 +1,3 @@
+Setting,Leader,Accuracy,Precision,Recall,F1,ROC-AUC,PR-AUC
+Balanced test,StackedEnsemble_AllModels_1_AutoML_1_20261213_13720,0.9998,0.9996,1.0,0.9998,1.0,1.0
+"Imbalanced (0.173%), mean of 10",StackedEnsemble_AllModels_1_AutoML_1_20261213_13720,0.9996,0.8049,1.0,0.8919,1.0,0.9866
