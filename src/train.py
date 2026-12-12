@@ -121,3 +121,4 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--fast", action="store_true", help="smoke test on 50k rows")
     main(p.parse_args().fast)
+    
