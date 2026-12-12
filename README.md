@@ -1,4 +1,4 @@
-﻿# Credit Card Fraud Detection
+# Credit Card Fraud Detection
 
 Ensemble learning (Hard / Soft Voting) vs. single models on the *Credit Card Fraud Detection Dataset 2023*.
 
@@ -45,6 +45,8 @@ Models trained on the balanced data, validated and tested on sets resampled to 0
 
     shiny run app/app.py
 
+Live demo (runs entirely in the browser): https://haninhammoud01.github.io/creditcard-fraud-ensemble/
+
 Two tabs: single-transaction prediction (what-if slider on V14, TreeSHAP feature contributions) and an imbalance simulator (decision threshold x fraud prevalence).
 ## Usage
 
@@ -65,6 +67,6 @@ Outputs: `reports/metrics_v2.csv`, `reports/figures/`, `models/v2/`.
 - [x] Realistic evaluation on imbalanced data (PR-AUC, threshold tuning)
 - [x] Interactive demo (Shiny for Python)
 - [x] H2O AutoML benchmark
-- [ ] Deploy demo (Hugging Face Spaces)
+- [x] Deploy demo (GitHub Pages, Shinylive)
 - [ ] Rust / WASM inference
 

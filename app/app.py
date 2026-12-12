@@ -1,4 +1,4 @@
-﻿"""Interactive demo: fraud prediction and the effect of class imbalance."""
+"""Interactive demo: fraud prediction and the effect of class imbalance."""
 import json
 from pathlib import Path
 
@@ -7,16 +7,16 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 from shiny import App, reactive, render, ui
-from xgboost import XGBClassifier
+
 
 BASE = Path(__file__).resolve().parent
-MODEL_DIR = BASE.parent / "models" / "v2"
+MODEL_DIR = BASE / "model"
 
 scaler = json.loads((MODEL_DIR / "scaler.json").read_text())
 FEATURES = scaler["features"]
 MEAN, SCALE = np.array(scaler["mean"]), np.array(scaler["scale"])
-model = XGBClassifier()
-model.load_model(str(MODEL_DIR / "xgb_tuned.ubj"))
+booster = xgb.Booster()
+booster.load_model(str(MODEL_DIR / "xgb_tuned.ubj"))
 
 SAMPLE = pd.read_csv(BASE / "data" / "sample.csv")
 SCORES = pd.read_csv(BASE / "data" / "test_scores.csv")
@@ -43,7 +43,7 @@ def proba_batch(row, shifts):
     base = row[FEATURES].astype(float).to_numpy()
     X = np.tile(base, (len(shifts), 1))
     X[:, FEATURES.index("V14")] += shifts
-    return model.predict_proba(pd.DataFrame(scale(X), columns=FEATURES))[:, 1]
+    return booster.predict(xgb.DMatrix(pd.DataFrame(scale(X), columns=FEATURES)))
 
 
 def predict_proba(row, shift=0.0):
@@ -55,7 +55,7 @@ def contributions(row, shift):
     x = row[FEATURES].astype(float).to_numpy().copy()
     x[FEATURES.index("V14")] += shift
     dm = xgb.DMatrix(pd.DataFrame(scale(x[None, :]), columns=FEATURES))
-    c = model.get_booster().predict(dm, pred_contribs=True)[0][:-1]
+    c = booster.predict(dm, pred_contribs=True)[0][:-1]
     return pd.Series(c, index=FEATURES)
 
 
