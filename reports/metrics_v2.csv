@@ -1,0 +1,7 @@
+Model,Accuracy,Precision,Recall,F1,AUROC
+Logistic Regression,0.965,0.9772,0.9522,0.9645,0.9935
+Random Forest,0.9998,0.9997,1.0,0.9998,1.0
+XGBoost (Default),0.9997,0.9993,1.0,0.9997,1.0
+XGBoost (Tuned),0.9998,0.9996,1.0,0.9998,1.0
+Hard Voting,0.9998,0.9996,1.0,0.9998,0.9998
+Soft Voting,0.9998,0.9995,1.0,0.9998,1.0
